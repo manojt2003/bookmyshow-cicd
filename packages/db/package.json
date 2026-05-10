@@ -2,19 +2,27 @@
   "name": "@repo/db",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "./dist/index.js",
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
     "prisma": "^7.8.0"
   },
-  "exports":{
-    "./client" : "./src/index.ts"
+  "exports": {
+    "./client": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "db:generate": "prisma generate"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
     "dotenv": "^17.4.2",
     "pg": "^8.20.0",
     "prism": "^4.1.2"
