@@ -1,0 +1,17 @@
+name: Deploy to Staging
+on:
+  push:
+    branch: [ main ]
+  
+jobs:
+  deploy_everything:
+    runs_on: ubuntu-latest
+    name: deploy every on the staging
+      steps:
+        -run: |
+          echo "${{secret.ssh_keypair}}" &> ~/.ssh
+          mkdir -p /home/runner/.ssh
+          ls /home/runner/.ssh
+          echo "${{secret.KWONS_HOST}}" &> /home/runner/.ssh/knows_host
+          chmod 7000 /home/runner/.ssh
+          ssh -i ~/.ssh root@43.534.322.5 -t "cd bookmyshow-cicd" && git pull origin main && export path"add node path" && pnpm i && pnpm run dev   
